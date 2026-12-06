@@ -6,6 +6,7 @@ import logo from "@/assets/logo.svg";
 import profileImage from "@/assets/profile.png";
 import { FaRegBuilding } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
+import { GiArchiveRegister } from "react-icons/gi";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 
@@ -79,14 +80,18 @@ function Navbar() {
         <li
           className={`rounded-full w-11 h-11 ${pathname === "/profile" ? "bg-[#c6a46a]" : "hover:bg-[#c6a46a]/20"} flex items-center justify-center hover:text-[#173D35]`}
         >
-          <Link href="/profile" className="relative w-9 h-9 block">
+          <Link
+            href="/profile"
+            className="relative w-9 h-9 flex items-center justify-center"
+          >
+            <GiArchiveRegister className=" w-7 h-7 text-[#252b29]" />
             <Image
               fill
               loading="eager"
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
               src={profileImage}
               alt="profile-image"
-              className="rounded-full object-cover"
+              className="rounded-full object-cover hidden"
             />
           </Link>
         </li>
@@ -104,7 +109,9 @@ function Navbar() {
         </div>
         {isMobileMenuOpen ? (
           <ul className="flex items-center gap-2 bg-[#F8F5EF] w-50 sm:w-100 rounded-md absolute right-[50%] top-[110%] z-50 flex-col py-6 px-4">
-            <li className={`${pathname === "/" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`} >
+            <li
+              className={`${pathname === "/" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}
+            >
               <Link
                 href="/"
                 className="font-semibold text-lg text-[#252b29] hover:text-[#173D35] w-full text-center"
@@ -112,7 +119,9 @@ function Navbar() {
                 All Rooms
               </Link>
             </li>
-            <li className={`${pathname === "/booking" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}>
+            <li
+              className={`${pathname === "/booking" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}
+            >
               <Link
                 href="/booking"
                 className="font-semibold text-lg text-[#173D35] hover:text-[#173D35] w-full text-center"
@@ -120,7 +129,9 @@ function Navbar() {
                 Booking
               </Link>
             </li>
-            <li className={`${pathname === "/add-room" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}>
+            <li
+              className={`${pathname === "/add-room" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}
+            >
               <Link
                 href="/add-room"
                 className="font-semibold text-lg text-[#252b29] hover:text-[#173D35] w-full text-center"
@@ -128,7 +139,9 @@ function Navbar() {
                 Add Room
               </Link>
             </li>
-            <li className={`${pathname === "/my-rooms" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}>
+            <li
+              className={`${pathname === "/my-rooms" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}
+            >
               <Link
                 href="/my-rooms"
                 className="font-semibold text-lg text-[#252b29] hover:text-[#173D35] w-full text-center"
@@ -136,7 +149,9 @@ function Navbar() {
                 My Rooms
               </Link>
             </li>
-            <li className={`${pathname === "/rented" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}>
+            <li
+              className={`${pathname === "/rented" ? "bg-[#c6a46a]/20" : "bg-white/80"}  hover:bg-[#c6a46a]/20 rounded-full w-full p-2 flex items-center justify-center`}
+            >
               <Link
                 href="/rented"
                 className="font-semibold text-lg text-[#252b29] hover:text-[#173D35] w-full text-center"
@@ -150,8 +165,9 @@ function Navbar() {
         <div className="rounded-full w-9 h-9 sm:w-11 sm:h-11 bg-[#c6a46a] flex items-center justify-center hover:text-[#173D35]">
           <Link
             href="/profile"
-            className="relative w-7 h-7 sm:w-9 sm:h-9 block"
+            className="relative w-7 h-7 sm:w-9 sm:h-9 flex items-center justify-center"
           >
+            <GiArchiveRegister className="hidden w-7 h-7 text-[#252b29]" />
             <Image
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
